@@ -15,7 +15,7 @@ It provides an architecture for describing 3D structures in Qt Quick QML and ena
 
 ## Table of Contents
 
-* [Installation|Installation]
-* [Getting Started|Getting Started]
-* [Examples and Tutorials|Examples and Tutorials]
-* [Documentations|Documentations]
+* [[Installation|Installation]]
+* [[Getting Started|Getting Started]]
+* [[Examples and Tutorials|Examples and Tutorials]]
+* [[Documentations|Documentations]]
