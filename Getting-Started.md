@@ -111,9 +111,133 @@ TQModel {
 
 ![Result](./img/result_tutorial_2.png)
 
-* 
+* Saving a model QML file and importing  
+You can save constructed models into QML files (here, `MyModel.qml`), and import them to be displayed.
 
-### Setting Camera and Light
+MyModel.qml
+
+```qml
+import TorQML 0.1
+import TorQML.Shapes 0.1
+
+TQModel {
+   TQBox { }
+   // ...
+}
+```
+
+main.qml
+
+```qml
+import TorQML 0.1
+import TorQML.Shapes 0.1
+import TorQML.Views 0.1
+
+TQBasicView {
+   models: MyModel { }
+}
+```
+
+### Configuring Camera and Light
+
+```qml
+import Qt3D 2.0           // For Light component
+import TorQML 0.1
+import TorQML.Shapes 0.1
+import TorQML.Views 0.1
+
+TQBasicView {
+    light: Light {
+        position: "0,0,5"
+        ambientColor: "white"
+    }
+    camera: TQCamera {
+        center: "0,0,1"
+        eye: "8,8,8"
+    }
+
+// ...
+```
 
 ### Configure Animation
 
+1. Create alias properties of angles, positions, etc.
+
+MyModel.qml
+
+```qml
+import Qt3D 2.0
+import TorQML 0.1
+import TorQML.Shapes 0.1
+
+TQModel {
+    property alias theta1: _theta1.angle
+    property alias theta2: _theta2.angle
+
+    TQBox {
+        xLength: 0.5
+        yWidth: 0.3
+        zDepth: 0.3
+        transform: [
+            Rotation3D { id: _theta1; angle: 30; axis: "0,0,1" }
+        ]
+        TQBox {
+            xLength: 1.0
+            yWidth: 0.3
+            zDepth: 0.3
+            color: "blue"
+            transform: [
+                Rotation3D { id: _theta2; angle: 30; axis: "0,0,1" }
+            ]
+        }
+    }
+}
+```
+
+2. Set `dataSource` property of the model  
+You need to `import TorQML.DataSources 0.1` in the main QML.  
+Assign angle/position values in `onDataTriggered` event handler.  
+See [[Documentations|Documentations]] for the details of data sources.
+
+main.qml
+
+```qml
+import TorQML 0.1
+import TorQML.Shapes 0.1
+import TorQML.Views 0.1
+import TorQML.DataSources 0.1
+
+TQBasicView {
+    models: MyModel {
+        id: model
+        dataSource: TQLinearDataSource {
+            onDataTriggered: {
+                model.theta1 = value_at(0) * 5
+                model.theta2 = value_at(0) * 5
+            }
+        }
+    }
+}
+```
+
+3. Set frame duration with `msPerFrame` property of `TQBasicView`
+
+main.qml
+
+```qml
+// ...
+TQBasicView {
+    msPerFrame: 20
+    models: MyModel {
+// ...
+```
+
+4. Launch TorQML
+
+```bash
+$ torqml main.qml
+```
+
+![Result](./img/result_tutorial_3.png)
+
+### Capturing Frames
