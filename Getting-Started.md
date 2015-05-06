@@ -231,17 +231,28 @@ TQBasicView {
     // ...
     ```  
       
-1. Launch TorQML
+1. Launch TorQML  
     
     ```bash
     $ torqml main.qml
     ```
-
+    
+    Click on the play button to start animation.
+    
     ![Result](./img/result_tutorial_3.png)
 
 ### Capturing Frames
 
+Note: mp4 capture mode is currently unavailable (due to the conflict between `avconv` and `ffmpeg`)
+
 1. Click on the capture button (camera icon) on the viewer.
 2. Set preferences in the dialog, then click OK.  
 ![Dialog](./img/capture_window.png)
-3. 
+3. It will capture frames automatically.
+    Image files will be saved in the specified directory.
+
+### Need More Information?
+
+* [[Documentations|Documentations]]
+* [Qt Quick QML Documentation](http://doc.qt.io/qt-5/qtqml-index.html)
+* [Qt3D Documentation](#) (will be available in Qt 5.5)
