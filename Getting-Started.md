@@ -241,3 +241,7 @@ $ torqml main.qml
 ![Result](./img/result_tutorial_3.png)
 
 ### Capturing Frames
+
+1. Click on the capture button (camera icon) on the viewer.
+2. Set preferences in the dialog, then click OK.
+![Dialog](./img/capture_window.png)
