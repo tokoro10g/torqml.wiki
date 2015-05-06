@@ -43,100 +43,100 @@ TQBasicView {
 ### Building Model Structure
 
 * Setting shape properties
-
-``` qml
-TQModel {
-   TQBox {
-      // Dimensions
-      xLength: 1.0
-      yWidth: 0.3
-      zDepth: 0.3
-      color: "green" // Hex format is also allowed: "#00FF00"
-   }
-}
-```
-
-![Result](./img/result_tutorial_1.png)
-
-Some of the predefined shapes have extra properties (e.g. `radius`, `length`).
-See [[Documentations|Documentations]] for details.
+    
+    ``` qml
+    TQModel {
+       TQBox {
+          // Dimensions
+          xLength: 1.0
+          yWidth: 0.3
+          zDepth: 0.3
+          color: "green" // Hex format is also allowed: "#00FF00"
+       }
+    }
+    ```
+    
+    ![Result](./img/result_tutorial_1.png)
+    
+    Some of the predefined shapes have extra properties (e.g. `radius`, `length`).
+    See [[Documentations|Documentations]] for details.
 
 * Rotations and translations  
-  You need to `import` a module `Qt3D 2.0`.
-  For better understanding, learning about coordinate transformations is recommended.
-
-``` qml
-TQModel {
-   TQBox {
-      xLength: 0.5
-      yWidth: 0.3
-      zDepth: 0.3
-      transform: [
-         Rotation3D { angle: 30; axis: "0,0,1" },
-         Translation3D { translate: "1,0,0" }
-      ]
-   }
-}
-```
+    You need to `import` a module `Qt3D 2.0`.
+    For better understanding, learning about coordinate transformations is recommended.
+    
+    ``` qml
+    TQModel {
+       TQBox {
+          xLength: 0.5
+          yWidth: 0.3
+          zDepth: 0.3
+          transform: [
+             Rotation3D { angle: 30; axis: "0,0,1" },
+             Translation3D { translate: "1,0,0" }
+          ]
+       }
+    }
+    ```
 
 * Describing linked structures using nested structures
-
-``` qml
-TQModel {
-   TQBox {
-      xLength: 0.5
-      yWidth: 0.3
-      zDepth: 0.3
-      TQBox {
-         xLength: 1.0
-         yWidth: 0.3
-         zDepth: 0.3
-         color: "blue"
-         transform: [
-            Rotation3D { angle: 30; axis: "0,0,1" }
-         ]
-         TQBox {
-            xLength: 0.5
-            yWidth: 0.3
-            zDepth: 0.3
-            color: "green"
-            transform: [
-               Rotation3D { angle: 30; axis: "0,0,1" }
-            ]
-         }
-      }
-   }
-}
-```
-
-![Result](./img/result_tutorial_2.png)
-
+    
+    ``` qml
+    TQModel {
+       TQBox {
+          xLength: 0.5
+          yWidth: 0.3
+          zDepth: 0.3
+          TQBox {
+             xLength: 1.0
+             yWidth: 0.3
+             zDepth: 0.3
+             color: "blue"
+             transform: [
+                Rotation3D { angle: 30; axis: "0,0,1" }
+             ]
+             TQBox {
+                xLength: 0.5
+                yWidth: 0.3
+                zDepth: 0.3
+                color: "green"
+                transform: [
+                   Rotation3D { angle: 30; axis: "0,0,1" }
+                ]
+             }
+          }
+       }
+    }
+    ```
+    
+    ![Result](./img/result_tutorial_2.png)
+    
 * Saving a model QML file and importing  
-You can save constructed models into QML files (here, `MyModel.qml`), and import them to be displayed.
-
-MyModel.qml
-
-```qml
-import TorQML 0.1
-import TorQML.Shapes 0.1
-
-TQModel {
-   TQBox { }
-   // ...
-}
-```
-
-main.qml
-
-```qml
-import TorQML 0.1
-import TorQML.Shapes 0.1
-import TorQML.Views 0.1
-
-TQBasicView {
-   models: MyModel { }
-}
-```
+    You can save constructed models into QML files (here, `MyModel.qml`), and import them to be displayed.
+    
+    MyModel.qml
+    
+    ```qml
+    import TorQML 0.1
+    import TorQML.Shapes 0.1
+    
+    TQModel {
+       TQBox { }
+       // ...
+    }
+    ```
+    
+    main.qml
+    
+    ```qml
+    import TorQML 0.1
+    import TorQML.Shapes 0.1
+    import TorQML.Views 0.1
+    
+    TQBasicView {
+       models: MyModel { }
+    }
+    ```
 
 ### Configuring Camera and Light
 
@@ -161,87 +161,87 @@ TQBasicView {
 
 ### Configure Animation
 
-1. Create alias properties of angles, positions, etc.
-
-MyModel.qml
-
-```qml
-import Qt3D 2.0
-import TorQML 0.1
-import TorQML.Shapes 0.1
-
-TQModel {
-    property alias theta1: _theta1.angle
-    property alias theta2: _theta2.angle
-
-    TQBox {
-        xLength: 0.5
-        yWidth: 0.3
-        zDepth: 0.3
-        transform: [
-            Rotation3D { id: _theta1; angle: 30; axis: "0,0,1" }
-        ]
+1. Create alias properties of angles, positions, etc.  
+    
+    MyModel.qml
+    ```qml
+    import Qt3D 2.0
+    import TorQML 0.1
+    import TorQML.Shapes 0.1
+    
+    TQModel {
+        property alias theta1: _theta1.angle
+        property alias theta2: _theta2.angle
+    
         TQBox {
-            xLength: 1.0
+            xLength: 0.5
             yWidth: 0.3
             zDepth: 0.3
-            color: "blue"
             transform: [
-                Rotation3D { id: _theta2; angle: 30; axis: "0,0,1" }
+                Rotation3D { id: _theta1; angle: 30; axis: "0,0,1" }
             ]
-        }
-    }
-}
-```
-
-2. Set `dataSource` property of the model  
-You need to `import TorQML.DataSources 0.1` in the main QML.  
-Assign angle/position values in `onDataTriggered` event handler.  
-See [[Documentations|Documentations]] for the details of data sources.
-
-main.qml
-
-```qml
-import TorQML 0.1
-import TorQML.Shapes 0.1
-import TorQML.Views 0.1
-import TorQML.DataSources 0.1
-
-TQBasicView {
-    models: MyModel {
-        id: model
-        dataSource: TQLinearDataSource {
-            onDataTriggered: {
-                model.theta1 = value_at(0) * 5
-                model.theta2 = value_at(0) * 5
+            TQBox {
+                xLength: 1.0
+                yWidth: 0.3
+                zDepth: 0.3
+                color: "blue"
+                transform: [
+                    Rotation3D { id: _theta2; angle: 30; axis: "0,0,1" }
+                ]
             }
         }
     }
-}
-```
+    ```
 
-3. Set frame duration with `msPerFrame` property of `TQBasicView`
+1. Set `dataSource` property of the model  
+    You need to `import TorQML.DataSources 0.1` in the main QML.  
+    Assign angle/position values in `onDataTriggered` event handler.  
+    See [[Documentations|Documentations]] for the details of data sources.
+    
+    main.qml
+    
+    ```qml
+    import TorQML 0.1
+    import TorQML.Shapes 0.1
+    import TorQML.Views 0.1
+    import TorQML.DataSources 0.1
+    
+    TQBasicView {
+        models: MyModel {
+            id: model
+            dataSource: TQLinearDataSource {
+                onDataTriggered: {
+                    model.theta1 = value_at(0) * 5
+                    model.theta2 = value_at(0) * 5
+                }
+            }
+        }
+    }
+    ```
 
-main.qml
+1. Set frame duration with `msPerFrame` property of `TQBasicView`
+    
+    main.qml  
+    
+    ```qml
+    // ...
+    TQBasicView {
+        msPerFrame: 20
+        models: MyModel {
+    // ...
+    ```  
+      
+1. Launch TorQML
+    
+    ```bash
+    $ torqml main.qml
+    ```
 
-```qml
-// ...
-TQBasicView {
-    msPerFrame: 20
-    models: MyModel {
-// ...
-```
-
-4. Launch TorQML
-
-```bash
-$ torqml main.qml
-```
-
-![Result](./img/result_tutorial_3.png)
+    ![Result](./img/result_tutorial_3.png)
 
 ### Capturing Frames
 
 1. Click on the capture button (camera icon) on the viewer.
-2. Set preferences in the dialog, then click OK.
+2. Set preferences in the dialog, then click OK.  
 ![Dialog](./img/capture_window.png)
+3. 
