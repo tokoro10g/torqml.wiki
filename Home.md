@@ -16,8 +16,11 @@ Stable release will be out after the official release of Qt3D (in Qt 5.5).
 
 ## Gallery
 
-![Gallery](https://github.com/tokoro10g/torqml/wiki/img/wheeled_vehicle.png)
+![Gallery](https://github.com/tokoro10g/torqml/wiki/img/wheeled_vehicle.png)  
+Video : https://www.youtube.com/watch?v=LGRutv9cGBA
+
 ![Gallery](https://github.com/tokoro10g/torqml/wiki/img/quad_pendulum.png)
+
 ![Gallery](https://github.com/tokoro10g/torqml/wiki/img/furuta_pendulum.png)
 
 ## Table of Contents
