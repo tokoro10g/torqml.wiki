@@ -6,7 +6,7 @@
 * Qt 5.2 or later
 * Qt3D for Qt 5
 * Ruby 2.0.0 or later
-* [ruby-qml](https://github.com/seanchas116/ruby-qml/) 0.0.7 and its dependencies
+* [ruby-qml](https://github.com/seanchas116/ruby-qml/) \>= 1.0.0 and its dependencies
 
 Tested on Arch Linux, Ubuntu 14.04 LTS.
 Not supporting Windows.

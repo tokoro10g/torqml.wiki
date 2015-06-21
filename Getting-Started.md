@@ -4,13 +4,21 @@
 
 [[Installation|Installation]]
 
-### Running an Example
+### Running Examples
 
 ```bash
 $ git clone https://github.com/tokoro10g/torqml.git
-$ cd torqml
-$ torqml examples/example_basic.qml
+$ cd torqml/examples/Tutorial
+$ torqml main_00_minimal.qml
+$ torqml main_01_property.qml
+$ torqml main_02_pose.qml
+$ torqml main_03_link.qml
+$ torqml main_04_importmodel.qml
+$ torqml main_05_cameralight.qml
+$ torqml main_06_animation.qml
 ```
+
+This page will describe how to create model structures and animate them using examples.
 
 ### Viewer GUI
 ![Viewer](./img/viewer_main.png)
