@@ -3,7 +3,7 @@
 ### Requirements
 
 * Git
-* Qt 5.2 or later
+* Qt 5.4 or later
 * Qt3D for Qt 5
 * Ruby 2.0.0 or later
 * [ruby-qml](https://github.com/seanchas116/ruby-qml/) \>= 1.0.0 and its dependencies
@@ -16,6 +16,7 @@ Not supporting Windows.
 #### Install Dependencies
 
 * Install Qt 5, Ruby and git
+
 * Install ruby-qml (install its dependencies beforehand)
 
     ```sh
