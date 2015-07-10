@@ -265,4 +265,4 @@ Note: mp4 capture mode is currently unavailable (due to the conflict between `av
 
 * [[Documentations|Documentations]]
 * [Qt Quick QML Documentation](http://doc.qt.io/qt-5/qtqml-index.html)
-* [Qt3D Documentation](#) (will be available in Qt 5.5)
+* [Qt3D Documentation](http://doc.qt.io/qt-5/qt3d-index.html)

@@ -26,5 +26,4 @@ Video : https://www.youtube.com/watch?v=LGRutv9cGBA
 
 * [[Installation|Installation]]
 * [[Getting Started|Getting Started]]
-* [[Examples and Tutorials|Examples and Tutorials]]
 * [[Documentations|Documentations]]
