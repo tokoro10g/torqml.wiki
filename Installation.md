@@ -3,8 +3,7 @@
 ### Requirements
 
 * Git
-* Qt 5.4 or later
-* Qt3D for Qt 5
+* Qt 5.5 with Qt3D
 * Ruby 2.0.0 or later
 * [ruby-qml](https://github.com/seanchas116/ruby-qml/) \>= 1.0.0 and its dependencies
 
@@ -15,33 +14,30 @@ Not supporting Windows.
 
 #### Install Dependencies
 
-* Install Qt 5, Ruby and git
+* Install Ruby and git
+    * Ubuntu 14.04
+
+        ```sh
+        $ sudo apt-get install ruby ruby-dev git
+        ```
+
+* Install Qt 5.5  
+    Using official Qt Installer is usually a good idea to get the latest version of Qt.  
+    "Source Components" is required to use TorQML.  
+    ![Installer Options](https://github.com/tokoro10g/torqml/wiki/img/qtinstaller_options.png)
+    After that, execute the commands below to set the environment variables to use Qt 5.5. (the location of qmake depends on the installation path)
+
+    ```sh
+    $ sudo qtchooser -install opt55 /opt/Qt/5.5/gcc_64/bin/qmake
+    $ export $(sed -e 's/"//g' <<< $(QT_SELECT=opt55 qtchooser -print-env))
+    ```
 
 * Install ruby-qml (install its dependencies beforehand)
+    **Note: Make sure that the environment variables are set.**
 
     ```sh
     $ gem install qml
     ```
-
-* Install Qt3D
-    * Ubuntu 14.04
-
-        ```sh
-        $ sudo apt-get install qtdeclarative5-qt3d-plugin
-        ```
-
-    * Manual Build (for Qt 5.3 or later)
-
-        ```sh
-        $ git clone https://gitorious.org/qt/qt3d.git
-        $ cd qt3d
-        $ git checkout bdb98ba
-        $ qmake && make && make docs
-        $ sudo make install
-        $ sudo make install-docs
-        ```
-
-        Installing documentations is recommended.
 
 * Install build dependencies (for development)
 
@@ -50,6 +46,8 @@ Not supporting Windows.
    ```
 
 #### Install TorQML
+
+Before you continue, make sure that the environment variables are set.
 
 ```sh
 $ gem install torqml

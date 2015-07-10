@@ -79,10 +79,10 @@ TQBasicView {
           xLength: 0.5
           yWidth: 0.3
           zDepth: 0.3
-          transform: [
-             Rotation3D { angle: 30; axis: "0,0,1" },
-             Translation3D { translate: "1,0,0" }
-          ]
+          transform: Transform {
+             Rotate { angle: 30; axis: "0,0,1" },
+             Translate { translation: "1,0,0" }
+          }
        }
     }
     ```
@@ -100,17 +100,17 @@ TQBasicView {
              yWidth: 0.3
              zDepth: 0.3
              color: "blue"
-             transform: [
-                Rotation3D { angle: 30; axis: "0,0,1" }
-             ]
+             transform: Transform {
+                Rotate { angle: 30; axis: "0,0,1" }
+             }
              TQBox {
                 xLength: 0.5
                 yWidth: 0.3
                 zDepth: 0.3
                 color: "green"
-                transform: [
-                   Rotation3D { angle: 30; axis: "0,0,1" }
-                ]
+                transform: Transform {
+                   Rotate { angle: 30; axis: "0,0,1" }
+                }
              }
           }
        }
@@ -127,6 +127,7 @@ TQBasicView {
     ```qml
     import TorQML 0.1
     import TorQML.Shapes 0.1
+    import Qt3D 2.0
     
     TQModel {
        TQBox { }
@@ -149,19 +150,20 @@ TQBasicView {
 ### Configuring Camera and Light
 
 ```qml
-import Qt3D 2.0           // For Light component
+import Qt3D 2.0
+import Qt3D.Renderer 2.0  // For Light component
 import TorQML 0.1
 import TorQML.Shapes 0.1
 import TorQML.Views 0.1
 
 TQBasicView {
-    light: Light {
+    light: PointLight {
         position: "0,0,5"
-        ambientColor: "white"
+        color: "white"
     }
     camera: TQCamera {
-        center: "0,0,1"
-        eye: "8,8,8"
+        viewCenter: "0,0,1"
+        position: "8,8,8"
     }
 
 // ...
@@ -185,17 +187,17 @@ TQBasicView {
             xLength: 0.5
             yWidth: 0.3
             zDepth: 0.3
-            transform: [
-                Rotation3D { id: _theta1; angle: 30; axis: "0,0,1" }
-            ]
+            transform: Transform {
+                Rotate { id: _theta1; angle: 30; axis: "0,0,1" }
+            }
             TQBox {
                 xLength: 1.0
                 yWidth: 0.3
                 zDepth: 0.3
                 color: "blue"
-                transform: [
-                    Rotation3D { id: _theta2; angle: 30; axis: "0,0,1" }
-                ]
+                transform: Transform {
+                    Rotate { id: _theta2; angle: 30; axis: "0,0,1" }
+                }
             }
         }
     }

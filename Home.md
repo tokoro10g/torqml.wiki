@@ -5,7 +5,6 @@ TorQML is a 3D visualization toolkit for numerical simulations.
 It provides an architecture for describing 3D structures in Qt Quick QML and enables you to animate the models with numerical data.
 
 TorQML is now under development.
-Stable release will be out after the official release of Qt3D (in Qt 5.5).
 
 ## Features
 
